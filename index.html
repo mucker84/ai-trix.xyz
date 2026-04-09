@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QQTD6TPJ7R"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-QQTD6TPJ7R');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>AItrix | Handmade Art x Artificial Intelligence | ai-trix.xyz</title>
+    <meta name="description" content="AItrix at ai-trix.xyz blends original handmade art with advanced AI animation to create unique videos, visuals, and digital experiences.">
+    <meta name="keywords" content="AI video, animation, handmade art, AItrix, ai-trix.xyz, digital art, video production">
+    <meta name="author" content="AItrix">
+
+    <!-- Fonts: Orbitron for Sci-Fi feel, Roboto for reading -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'matrix-green': '#00ff41',
+                        'matrix-dark': '#0d0208',
+                        'art-purple': '#bf00ff', // Accent color representing the "Art" side
+                    },
+                    fontFamily: {
+                        'sci-fi': ['Orbitron', 'sans-serif'],
+                        'body': ['Roboto', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glitch': 'glitch 1s linear infinite',
+                    },
+                    keyframes: {
+                        glitch: {
+                            '2%, 64%': { transform: 'translate(2px,0) skew(0deg)' },
+                            '4%, 60%': { transform: 'translate(-2px,0) skew(0deg)' },
+                            '62%': { transform: 'translate(0,0) skew(5deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #e0e0e0;
+            overflow-x: hidden;
+        }
+
+        /* Matrix Background Canvas */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15; /* Subtle background */
+        }
+
+        /* Glitch Effect for Title */
+        .glitch-text {
+            position: relative;
+        }
+        .glitch-text::before, .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #050505;
+        }
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -1px 0 #00ff41;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -1px 0 #bf00ff;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(38px, 9999px, 81px, 0); }
+            20% { clip: rect(6px, 9999px, 12px, 0); }
+            40% { clip: rect(59px, 9999px, 2px, 0); }
+            60% { clip: rect(98px, 9999px, 24px, 0); }
+            80% { clip: rect(13px, 9999px, 86px, 0); }
+            100% { clip: rect(67px, 9999px, 2px, 0); }
+        }
+        @keyframes glitch-anim2 {
+            0% { clip: rect(12px, 9999px, 96px, 0); }
+            20% { clip: rect(85px, 9999px, 16px, 0); }
+            40% { clip: rect(23px, 9999px, 78px, 0); }
+            60% { clip: rect(3px, 9999px, 41px, 0); }
+            80% { clip: rect(46px, 9999px, 12px, 0); }
+            100% { clip: rect(91px, 9999px, 63px, 0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00ff41;
+            border-radius: 4px;
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #00ff41;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Card Hover Effects */
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #333;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ff41;
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.2);
+        }
+    </style>
+</head>
+<body class="font-body antialiased selection:bg-matrix-green selection:text-black">
+
+    <!-- Matrix Background -->
+    <canvas id="matrix-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-gray-800 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Area -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <!-- Placeholder for Logo Image if needed -->
+                    <div class="w-10 h-10 border-2 border-matrix-green rounded-full flex items-center justify-center overflow-hidden bg-black relative group">
+                        <i class="fa-solid fa-fingerprint text-matrix-green text-xl group-hover:animate-pulse"></i>
+                    </div>
+                    <span class="font-sci-fi text-2xl font-bold tracking-wider text-white">
+                        AI<span class="text-matrix-green">trix</span>
+                    </span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="nav-link text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors" data-i18n="nav_home">Home</a>
+                        <a href="#about" class="nav-link text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors" data-i18n="nav_about">About</a>
+                        <a href="#services" class="nav-link text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors" data-i18n="nav_services">Services</a>
+                        <a href="#gallery" class="nav-link text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors" data-i18n="nav_gallery">Gallery</a>
+                        <a href="#contact" class="bg-matrix-green text-black hover:bg-white hover:text-black px-4 py-2 rounded font-bold transition-all shadow-[0_0_10px_rgba(0,255,65,0.4)]" data-i18n="nav_contact">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Language Switcher & Mobile Menu Button -->
+                <div class="flex items-center gap-4">
+                    <button id="lang-switch" class="text-xs font-sci-fi border border-gray-600 px-2 py-1 rounded hover:border-matrix-green hover:text-matrix-green transition-colors">
+                        CZ
+                    </button>
+                    
+                    <div class="-mr-2 flex md:hidden">
+                        <button type="button" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
+                            <i class="fa-solid fa-bars text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-black/95 border-b border-matrix-green" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="#home" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-matrix-green block px-3 py-2 rounded-md text-base font-medium" data-i18n="nav_home">Home</a>
+                <a href="#about" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-matrix-green block px-3 py-2 rounded-md text-base font-medium" data-i18n="nav_about">About</a>
+                <a href="#services" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-matrix-green block px-3 py-2 rounded-md text-base font-medium" data-i18n="nav_services">Services</a>
+                <a href="#gallery" onclick="toggleMobileMenu()" class="text-gray-300 hover:text-matrix-green block px-3 py-2 rounded-md text-base font-medium" data-i18n="nav_gallery">Gallery</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="text-matrix-green font-bold block px-3 py-2 rounded-md text-base font-medium" data-i18n="nav_contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative px-4">
+        <div class="text-center z-10 max-w-4xl">
+            <div class="mb-4 inline-block px-4 py-1 rounded-full border border-art-purple/50 bg-art-purple/10 text-art-purple text-sm font-sci-fi animate-pulse">
+                <span data-i18n="hero_badge">HANDMADE ART x ARTIFICIAL INTELLIGENCE</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-sci-fi font-bold mb-6 text-white leading-tight glitch-text" data-text="AItrix">
+                AItrix
+            </h1>
+            <a href="https://ai-trix.xyz" class="inline-block mb-6 font-sci-fi text-matrix-green hover:text-white transition-colors tracking-wider" aria-label="AItrix domain">ai-trix.xyz</a>
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 font-light max-w-2xl mx-auto" data-i18n="hero_desc">
+                Where handmade art meets the digital soul. We create original animated worlds from paper and code.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#gallery" class="px-8 py-3 bg-matrix-green text-black font-bold rounded hover:bg-white hover:shadow-[0_0_20px_rgba(0,255,65,0.6)] transition-all transform hover:scale-105" data-i18n="hero_cta_primary">
+                    View Work
+                </a>
+                <a href="#services" class="px-8 py-3 border border-gray-500 text-white font-bold rounded hover:border-art-purple hover:text-art-purple transition-all" data-i18n="hero_cta_secondary">
+                    Our Services
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Concept Section -->
+    <section id="about" class="py-20 bg-gradient-to-b from-transparent to-gray-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <h2 class="text-3xl md:text-4xl font-sci-fi font-bold text-white mb-6 border-l-4 border-art-purple pl-4">
+                        <span data-i18n="about_title">AItrix Philosophy</span>
+                    </h2>
+                    <p class="text-gray-400 mb-4 leading-relaxed" data-i18n="about_p1">
+                        In a world of generic AI content, we take a different path. We believe the soul of art starts with the human hand. That's why every project begins on paper or canvas.
+                    </p>
+                    <p class="text-gray-400 mb-6 leading-relaxed" data-i18n="about_p2">
+                        Only then does the "Matrix" enter - advanced neural networks breathe life, motion, and depth into the sketches. The result is a unique visual style.
+                    </p>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-pen-nib text-art-purple"></i> <span data-i18n="about_li1">100% Original Handmade Assets</span></li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-microchip text-matrix-green"></i> <span data-i18n="about_li2">Advanced AI Animation</span></li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-video text-white"></i> <span data-i18n="about_li3">Custom Video Production</span></li>
+                    </ul>
+                </div>
+                <div class="order-1 md:order-2 relative h-80 md:h-96 rounded-lg overflow-hidden border border-gray-800 group">
+                    <!-- Placeholder visual representing Art to AI -->
+                    <div class="absolute inset-0 bg-gray-800 flex items-center justify-center">
+                        <i class="fa-solid fa-paintbrush text-6xl text-gray-600 mr-4 group-hover:opacity-0 transition-opacity duration-500"></i>
+                        <i class="fa-solid fa-arrow-right text-2xl text-gray-500 mx-4"></i>
+                        <i class="fa-solid fa-robot text-6xl text-gray-600 ml-4 group-hover:text-matrix-green transition-colors duration-500"></i>
+                    </div>
+                    <!-- Overlay text -->
+                    <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <span class="text-matrix-green font-sci-fi text-xl border border-matrix-green px-4 py-2">PROCESSING...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-sci-fi font-bold text-white mb-4"><span class="text-matrix-green">/</span> <span data-i18n="services_title">What We Offer</span></h2>
+                <div class="h-1 w-20 bg-matrix-green mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-gray-900/40 p-8 rounded-xl backdrop-blur-sm">
+                    <div class="w-14 h-14 bg-gray-800 rounded-lg flex items-center justify-center mb-6 text-art-purple text-2xl">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3" data-i18n="serv_1_title">Art Creation</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed" data-i18n="serv_1_desc">
+                        We create original visual styles for your project. Drawing, painting, graphics. No stock photos.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-gray-900/40 p-8 rounded-xl backdrop-blur-sm border-t-2 border-matrix-green">
+                    <div class="w-14 h-14 bg-gray-800 rounded-lg flex items-center justify-center mb-6 text-matrix-green text-2xl">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3" data-i18n="serv_2_title">AI Animation & Video</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed" data-i18n="serv_2_desc">
+                        We bring static images to life. Loops, music videos, social reels, or complex visualizations.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-gray-900/40 p-8 rounded-xl backdrop-blur-sm">
+                    <div class="w-14 h-14 bg-gray-800 rounded-lg flex items-center justify-center mb-6 text-blue-400 text-2xl">
+                        <i class="fa-solid fa-clapperboard"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3" data-i18n="serv_3_title">Post-production</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed" data-i18n="serv_3_desc">
+                        Have your own video? We give it the AItrix look. Effects, glitch, color grading, and AI stylization.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery / Portfolio Section -->
+    <section id="gallery" class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-sci-fi font-bold text-white mb-2" data-i18n="gallery_title">Gallery</h2>
+                    <p class="text-gray-500" data-i18n="gallery_subtitle">Selected projects and experiments</p>
+                </div>
+                <!-- Filter buttons can be added here in future -->
+            </div>
+
+            <!-- Video Grid -->
+            <!-- 
+                 INSTRUCTIONS FOR USER:
+                 To add videos, simply copy the <div class="group relative..."> block.
+                 Replace the <iframe> src with your YouTube/Vimeo embed link,
+                 OR use a <video src="path/to/video.mp4" controls></video> tag.
+            -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-container">
+                
+                <!-- Gallery Item 1 (Placeholder) -->
+                <div class="group relative aspect-video bg-gray-900 rounded-lg overflow-hidden border border-gray-800 hover:border-matrix-green transition-colors">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="text-gray-600 font-sci-fi text-sm">VIDEO SLOT 1</span>
+                        <!-- Replace line below with actual video embed code -->
+                        <!-- <iframe class="w-full h-full" src="https://www.youtube.com/embed/YOUR_VIDEO_ID" frameborder="0" allowfullscreen></iframe> -->
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
+                        <h4 class="text-white font-bold">Neon Dreams</h4>
+                        <p class="text-xs text-matrix-green">AI Animation</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 (Placeholder) -->
+                <div class="group relative aspect-video bg-gray-900 rounded-lg overflow-hidden border border-gray-800 hover:border-matrix-green transition-colors">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="text-gray-600 font-sci-fi text-sm">VIDEO SLOT 2</span>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
+                        <h4 class="text-white font-bold">Cyber Sketch</h4>
+                        <p class="text-xs text-matrix-green">Hand-drawn -> AI</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 (Placeholder) -->
+                <div class="group relative aspect-video bg-gray-900 rounded-lg overflow-hidden border border-gray-800 hover:border-matrix-green transition-colors">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="text-gray-600 font-sci-fi text-sm">VIDEO SLOT 3</span>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
+                        <h4 class="text-white font-bold">Glitch Portrait</h4>
+                        <p class="text-xs text-matrix-green">Experimental</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <button class="text-gray-400 hover:text-white border-b border-gray-600 hover:border-white transition-colors pb-1 text-sm" data-i18n="gallery_more">
+                    Load More (Coming Soon)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-black border-t border-gray-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <div>
+                    <span class="font-sci-fi text-2xl font-bold tracking-wider text-white block mb-4">
+                        AI<span class="text-matrix-green">trix</span>
+                    </span>
+                    <p class="text-gray-500 text-sm" data-i18n="footer_desc">
+                        Digital atelier of the future. Merging human creativity with computational power.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4" data-i18n="footer_contact">Contact</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="mailto:zde@mucker.cz" class="hover:text-matrix-green transition-colors">zde@mucker.cz</a></li>
+                        <li><a href="https://ai-trix.xyz" class="hover:text-matrix-green transition-colors">ai-trix.xyz</a></li>
+                        <li><a href="https://mucker.cz" class="hover:text-matrix-green transition-colors">mucker.cz</a></li>
+                        <li>Prague, Czech Republic</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4" data-i18n="footer_social">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/people/AItrix/61579350650370/" class="w-10 h-10 rounded bg-gray-800 flex items-center justify-center text-white hover:bg-blue-600 transition-colors" aria-label="AItrix on Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/mucker_ai/" class="w-10 h-10 rounded bg-gray-800 flex items-center justify-center text-white hover:bg-pink-600 transition-colors" aria-label="AItrix on Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/42mucker" class="w-10 h-10 rounded bg-gray-800 flex items-center justify-center text-white hover:bg-red-600 transition-colors" aria-label="AItrix on YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-900 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600">
+                <p>&copy; 2025 AItrix. All rights reserved.</p>
+                <p>Designed with <i class="fa-solid fa-heart text-matrix-green"></i> & AI</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- Matrix Rain Effect ---
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        const cols = Math.floor(width / 20) + 1;
+        const ypos = Array(cols).fill(0);
+
+        // Characters to fall (Matrix katakana + latin)
+        const textChars = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+        function matrix() {
+            ctx.fillStyle = '#05050510'; // Fade effect (opacity controls trail length)
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.fillStyle = '#00ff41'; // Green text
+            ctx.font = '15pt monospace';
+
+            ypos.forEach((y, index) => {
+                const text = textChars.charAt(Math.floor(Math.random() * textChars.length));
+                const x = index * 20;
+                
+                // Randomly color some characters purple (artistic touch)
+                if (Math.random() > 0.98) {
+                    ctx.fillStyle = '#bf00ff';
+                } else {
+                    ctx.fillStyle = '#00ff41';
+                }
+
+                ctx.fillText(text, x, y);
+
+                if (y > 100 + Math.random() * 10000) ypos[index] = 0;
+                else ypos[index] = y + 20;
+            });
+        }
+
+        setInterval(matrix, 50);
+
+        // Handle resize
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+
+        // --- Language Switcher Logic ---
+        const translations = {
+            cs: {
+                nav_home: "Domů",
+                nav_about: "O nás",
+                nav_services: "Služby",
+                nav_gallery: "Galerie",
+                nav_contact: "Kontakt",
+                hero_badge: "RUČNÍ UMĚNÍ x UMĚLÁ INTELIGENCE",
+                hero_desc: "Where handmade art meets the digital soul. We create original animated worlds from paper and code.",
+                hero_cta_primary: "View Work",
+                hero_cta_secondary: "Our Services",
+                about_title: "Filozofie AItrix",
+                about_p1: "Ve světě generického AI obsahu jdeme jinou cestou. Věříme, že duše díla vzniká v lidské ruce. Proto každý náš projekt začíná na papíře, plátně nebo ve skicáku.",
+                about_p2: "Teprve poté přichází \"Matrix\" – pokročilé neurální sítě, které ruční kresbě vdechnou život, pohyb a hloubku. Výsledkem je unikátní vizuální styl.",
+                about_li1: "100% Original Handmade Assets",
+                about_li2: "Advanced AI Animation",
+                about_li3: "Custom Video Production",
+                services_title: "Co nabízíme",
+                serv_1_title: "Tvorba Artu",
+                serv_1_desc: "Vytvoříme originální vizuální styl pro váš projekt. Kresba, malba, grafika. Žádné fotobanky.",
+                serv_2_title: "AI Animace & Video",
+                serv_2_desc: "We bring static images to life. Loops, music videos, social reels, or complex visualizations.",
+                serv_3_title: "Post-produkce",
+                serv_3_desc: "Máte vlastní video? Dodáme mu AItrix look. Efekty, glitch, color grading a stylizace pomocí AI filtrů.",
+                gallery_title: "Galerie",
+                gallery_subtitle: "Vybrané projekty a experimenty",
+                gallery_more: "Načíst více (Brzy)",
+                footer_desc: "Digital atelier of the future. Merging human creativity with computational power.",
+                footer_contact: "Kontakt",
+                footer_social: "Sledujte nás"
+            },
+            en: {
+                nav_home: "Home",
+                nav_about: "About",
+                nav_services: "Services",
+                nav_gallery: "Gallery",
+                nav_contact: "Contact",
+                hero_badge: "HANDMADE ART x ARTIFICIAL INTELLIGENCE",
+                hero_desc: "Where handmade art meets the digital soul. We create original animated worlds from paper and code.",
+                hero_cta_primary: "View Work",
+                hero_cta_secondary: "Our Services",
+                about_title: "AItrix Philosophy",
+                about_p1: "In a world of generic AI content, we take a different path. We believe the soul of art starts with the human hand. That's why every project begins on paper or canvas.",
+                about_p2: "Only then does the \"Matrix\" enter – advanced neural networks breathe life, motion, and depth into the sketches. The result is a unique visual style.",
+                about_li1: "100% Original Handmade Assets",
+                about_li2: "Advanced AI Animation",
+                about_li3: "Custom Video Production",
+                services_title: "What We Offer",
+                serv_1_title: "Art Creation",
+                serv_1_desc: "We create original visual styles for your project. Drawing, painting, graphics. No stock photos.",
+                serv_2_title: "AI Animation & Video",
+                serv_2_desc: "We bring static images to life. Loops, music videos, social reels, or complex visualizations.",
+                serv_3_title: "Post-production",
+                serv_3_desc: "Have your own video? We give it the AItrix look. Effects, glitch, color grading, and AI stylization.",
+                gallery_title: "Gallery",
+                gallery_subtitle: "Selected projects and experiments",
+                gallery_more: "Load More (Coming Soon)",
+                footer_desc: "Digital atelier of the future. Merging human creativity with computational power.",
+                footer_contact: "Contact",
+                footer_social: "Follow Us"
+            }
+        };
+
+        let currentLang = 'en';
+        const langBtn = document.getElementById('lang-switch');
+
+        function updateContent() {
+            const elements = document.querySelectorAll('[data-i18n]');
+            elements.forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerText = translations[currentLang][key];
+                }
+            });
+            langBtn.innerText = currentLang === 'cs' ? 'EN' : 'CZ';
+            document.documentElement.lang = currentLang;
+        }
+
+        langBtn.addEventListener('click', () => {
+            currentLang = currentLang === 'cs' ? 'en' : 'cs';
+            updateContent();
+        });
+
+        // --- Mobile Menu Toggle ---
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        function toggleMobileMenu() {
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+            }
+        }
+
+        // Initialize Language
+        updateContent();
+
+    </script>
+</body>
+</html>

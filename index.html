@@ -418,7 +418,7 @@
                 <div>
                     <h4 class="text-white font-bold mb-4" data-i18n="footer_contact">Contact</h4>
                     <ul class="space-y-2 text-gray-400 text-sm">
-                        <li><a href="mailto:zde@mucker.cz" class="hover:text-matrix-green transition-colors">zde@mucker.cz</a></li>
+                        <li><a href="#" class="hover:text-matrix-green transition-colors js-email" data-user="zde" data-domain="mucker.cz">(zapnout JS pro zobrazení e-mailu)</a></li>
                         <li><a href="https://ai-trix.xyz" class="hover:text-matrix-green transition-colors">ai-trix.xyz</a></li>
                         <li><a href="https://mucker.cz" class="hover:text-matrix-green transition-colors">mucker.cz</a></li>
                         <li>Prague, Czech Republic</li>
@@ -588,6 +588,13 @@
 
         // Initialize Language
         updateContent();
+
+        // --- Email obfuscation (anti-scraper) ---
+        document.querySelectorAll('.js-email').forEach(function(el) {
+            const address = el.getAttribute('data-user') + '@' + el.getAttribute('data-domain');
+            el.href = 'mailto:' + address;
+            el.textContent = address;
+        });
 
     </script>
 </body>

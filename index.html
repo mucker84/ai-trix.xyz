@@ -262,18 +262,14 @@
                         <li class="flex items-center gap-3"><i class="fa-solid fa-video text-white"></i> <span data-i18n="about_li3">Custom Video Production</span></li>
                     </ul>
                 </div>
-                <div class="order-1 md:order-2 relative h-80 md:h-96 rounded-lg overflow-hidden border border-gray-800 group">
-                    <!-- Placeholder visual representing Art to AI -->
-                    <div class="absolute inset-0 bg-gray-800 flex items-center justify-center">
-                        <i class="fa-solid fa-paintbrush text-6xl text-gray-600 mr-4 group-hover:opacity-0 transition-opacity duration-500"></i>
-                        <i class="fa-solid fa-arrow-right text-2xl text-gray-500 mx-4"></i>
-                        <i class="fa-solid fa-robot text-6xl text-gray-600 ml-4 group-hover:text-matrix-green transition-colors duration-500"></i>
+                <a href="https://www.instagram.com/p/DS0Tc3ViH4t/" target="_blank" rel="noopener" class="order-1 md:order-2 relative h-[28rem] md:h-[34rem] rounded-lg overflow-hidden border border-gray-800 group block bg-black">
+                    <img src="img/chvostka.png" alt="Ruční kresba před AI animací" class="absolute inset-0 w-full h-full object-contain">
+                    <!-- Overlay -->
+                    <div class="absolute inset-0 bg-black/70 flex flex-col items-center justify-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <i class="fa-brands fa-instagram text-3xl text-matrix-green"></i>
+                        <span class="text-matrix-green font-sci-fi text-lg border border-matrix-green px-4 py-2" data-i18n="about_cta">Podívejte se, jak ožívá</span>
                     </div>
-                    <!-- Overlay text -->
-                    <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                        <span class="text-matrix-green font-sci-fi text-xl border border-matrix-green px-4 py-2">PROCESSING...</span>
-                    </div>
-                </div>
+                </a>
             </div>
         </div>
     </section>
@@ -335,47 +331,26 @@
             </div>
 
             <!-- Video Grid -->
-            <!-- 
+            <!--
                  INSTRUCTIONS FOR USER:
-                 To add videos, simply copy the <div class="group relative..."> block.
-                 Replace the <iframe> src with your YouTube/Vimeo embed link,
-                 OR use a <video src="path/to/video.mp4" controls></video> tag.
+                 To add a short, copy one "group relative aspect-[9/16]..." block.
+                 Replace the iframe src with https://www.youtube.com/embed/YOUR_SHORT_ID
             -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-container">
-                
-                <!-- Gallery Item 1 (Placeholder) -->
-                <div class="group relative aspect-video bg-gray-900 rounded-lg overflow-hidden border border-gray-800 hover:border-matrix-green transition-colors">
-                    <div class="absolute inset-0 flex items-center justify-center">
-                        <span class="text-gray-600 font-sci-fi text-sm">VIDEO SLOT 1</span>
-                        <!-- Replace line below with actual video embed code -->
-                        <!-- <iframe class="w-full h-full" src="https://www.youtube.com/embed/YOUR_VIDEO_ID" frameborder="0" allowfullscreen></iframe> -->
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
-                        <h4 class="text-white font-bold">Neon Dreams</h4>
-                        <p class="text-xs text-matrix-green">AI Animation</p>
-                    </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-4xl mx-auto" id="gallery-container">
+
+                <!-- Gallery Item 1 -->
+                <div class="group relative aspect-[9/16] bg-gray-900 rounded-lg overflow-hidden border border-gray-800 hover:border-matrix-green transition-colors">
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/1eizUKu5lfQ" title="AItrix short 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
                 </div>
 
-                <!-- Gallery Item 2 (Placeholder) -->
-                <div class="group relative aspect-video bg-gray-900 rounded-lg overflow-hidden border border-gray-800 hover:border-matrix-green transition-colors">
-                    <div class="absolute inset-0 flex items-center justify-center">
-                        <span class="text-gray-600 font-sci-fi text-sm">VIDEO SLOT 2</span>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
-                        <h4 class="text-white font-bold">Cyber Sketch</h4>
-                        <p class="text-xs text-matrix-green">Hand-drawn -> AI</p>
-                    </div>
+                <!-- Gallery Item 2 -->
+                <div class="group relative aspect-[9/16] bg-gray-900 rounded-lg overflow-hidden border border-gray-800 hover:border-matrix-green transition-colors">
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/x5hPM4fIPHY" title="AItrix short 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
                 </div>
 
-                <!-- Gallery Item 3 (Placeholder) -->
-                <div class="group relative aspect-video bg-gray-900 rounded-lg overflow-hidden border border-gray-800 hover:border-matrix-green transition-colors">
-                    <div class="absolute inset-0 flex items-center justify-center">
-                        <span class="text-gray-600 font-sci-fi text-sm">VIDEO SLOT 3</span>
-                    </div>
-                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4">
-                        <h4 class="text-white font-bold">Glitch Portrait</h4>
-                        <p class="text-xs text-matrix-green">Experimental</p>
-                    </div>
+                <!-- Gallery Item 3 -->
+                <div class="group relative aspect-[9/16] bg-gray-900 rounded-lg overflow-hidden border border-gray-800 hover:border-matrix-green transition-colors">
+                    <iframe class="w-full h-full" src="https://www.youtube.com/embed/u_zzCcwbehE" title="AItrix short 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
                 </div>
             </div>
 
@@ -418,7 +393,7 @@
                 </div>
             </div>
             <div class="border-t border-gray-900 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600">
-                <p>&copy; 2025 AItrix. All rights reserved.</p>
+                <p>&copy; 2025-2026 AItrix. All rights reserved.</p>
                 <p>Designed with <i class="fa-solid fa-heart text-matrix-green"></i> & AI</p>
             </div>
         </div>
@@ -482,26 +457,27 @@
                 nav_gallery: "Galerie",
                 nav_contact: "Kontakt",
                 hero_badge: "RUČNÍ UMĚNÍ x UMĚLÁ INTELIGENCE",
-                hero_desc: "Where handmade art meets the digital soul. We create original animated worlds from paper and code.",
-                hero_cta_primary: "View Work",
-                hero_cta_secondary: "Our Services",
+                hero_desc: "Tam, kde se ruční umění potkává s digitální duší. Tvoříme originální animované světy z papíru a kódu.",
+                hero_cta_primary: "Naše práce",
+                hero_cta_secondary: "Naše služby",
                 about_title: "Filozofie AItrix",
                 about_p1: "Ve světě generického AI obsahu jdeme jinou cestou. Věříme, že duše díla vzniká v lidské ruce. Proto každý náš projekt začíná na papíře, plátně nebo ve skicáku.",
                 about_p2: "Teprve poté přichází \"Matrix\" – pokročilé neurální sítě, které ruční kresbě vdechnou život, pohyb a hloubku. Výsledkem je unikátní vizuální styl.",
-                about_li1: "100% Original Handmade Assets",
-                about_li2: "Advanced AI Animation",
-                about_li3: "Custom Video Production",
+                about_li1: "100% originální ruční tvorba",
+                about_li2: "Pokročilá AI animace",
+                about_li3: "Výroba videa na míru",
+                about_cta: "Podívejte se, jak ožívá",
                 services_title: "Co nabízíme",
                 serv_1_title: "Tvorba Artu",
                 serv_1_desc: "Vytvoříme originální vizuální styl pro váš projekt. Kresba, malba, grafika. Žádné fotobanky.",
                 serv_2_title: "AI Animace & Video",
-                serv_2_desc: "We bring static images to life. Loops, music videos, social reels, or complex visualizations.",
+                serv_2_desc: "Vdechneme život statickým obrázkům. Smyčky, hudební videa, sociální reely nebo komplexní vizualizace.",
                 serv_3_title: "Post-produkce",
                 serv_3_desc: "Máte vlastní video? Dodáme mu AItrix look. Efekty, glitch, color grading a stylizace pomocí AI filtrů.",
                 gallery_title: "Galerie",
                 gallery_subtitle: "Vybrané projekty a experimenty",
                 gallery_more: "Načíst více (Brzy)",
-                footer_desc: "Digital atelier of the future. Merging human creativity with computational power.",
+                footer_desc: "Digitální ateliér budoucnosti. Spojujeme lidskou kreativitu s výpočetní silou.",
                 footer_contact: "Kontakt",
                 footer_social: "Sledujte nás"
             },
@@ -521,6 +497,7 @@
                 about_li1: "100% Original Handmade Assets",
                 about_li2: "Advanced AI Animation",
                 about_li3: "Custom Video Production",
+                about_cta: "See it come to life",
                 services_title: "What We Offer",
                 serv_1_title: "Art Creation",
                 serv_1_desc: "We create original visual styles for your project. Drawing, painting, graphics. No stock photos.",
